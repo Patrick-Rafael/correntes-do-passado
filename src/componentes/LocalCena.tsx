@@ -1,9 +1,10 @@
 // A tela de um local: a foto ocupa tudo e o dossiê do lugar fica pousado por cima.
 // As animações aqui usam gsap direto (e não useGSAP) de propósito: a névoa é
 // compartilhada entre telas e não pode ser "desfeita" quando esta tela desmonta.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { createPortal } from 'react-dom';
 import gsap from 'gsap';
-import { ArrowLeft } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowsOut } from '@phosphor-icons/react';
 import { acharNpc, url } from '../dados';
 import type { Local, Npc } from '../tipos';
 import { som, type Loop } from '../som';
@@ -12,6 +13,7 @@ import { Chuva } from './Atmosfera';
 import { Datilografia } from './Datilografia';
 import { Retrato } from './Retrato';
 import { FichaNpc } from './FichaNpc';
+import { VisorFoto } from './VisorFoto';
 import { nitido, turvo } from '../desempenho';
 
 export function LocalCena({ local, aoVoltar }: { local: Local; aoVoltar: () => void }) {
@@ -21,6 +23,7 @@ export function LocalCena({ local, aoVoltar }: { local: Local; aoVoltar: () => v
   const saindo = useRef(false);
   const [digitar, setDigitar] = useState(false);
   const [npcAberto, setNpcAberto] = useState<Npc | null>(null);
+  const [fotoAberta, setFotoAberta] = useState(false);
   const pessoas = local.npcs.map(acharNpc).filter((n): n is Npc => Boolean(n));
 
   useEffect(() => {
@@ -57,6 +60,7 @@ export function LocalCena({ local, aoVoltar }: { local: Local; aoVoltar: () => v
     if (saindo.current) return;
     saindo.current = true;
     setNpcAberto(null);
+    setFotoAberta(false);
     som.tocar('porta', 0.7);
     const tl = gsap.timeline({ onComplete: aoVoltar });
     tl.to(ficha.current, { autoAlpha: 0, x: 50, rotate: 2, duration: 0.6, ease: 'power2.in' }, 0);
@@ -64,17 +68,28 @@ export function LocalCena({ local, aoVoltar }: { local: Local; aoVoltar: () => v
     tl.add(nevoa.cobrir(1.3), 0.25);
   };
 
+  // Tocar na foto (fora do dossiê e dos botões) abre a foto inteira.
+  const tocarNaCena = (e: MouseEvent) => {
+    if (saindo.current || (e.target as HTMLElement).closest('.dossie, button, .ficha-npc, .visor')) return;
+    setFotoAberta(true);
+  };
+
   return (
-    <main className="cena">
+    <main className="cena" onClick={tocarNaCena}>
       <div className="cena__palco" aria-hidden="true">
         <img ref={fundo} className="cena__fundo" src={url(local.imagem!)} alt="" />
         <div className="cena__sombra" />
         {local.chuva && <Chuva intensidade={1.1} />}
       </div>
 
-      <button className="botao-voltar" onClick={voltar}>
-        <ArrowLeft aria-hidden="true" /> Voltar ao mapa
-      </button>
+      <div className="cena__acoes">
+        <button className="botao-voltar" onClick={voltar}>
+          <ArrowLeft aria-hidden="true" /> Voltar ao mapa
+        </button>
+        <button className="botao-voltar" onClick={() => setFotoAberta(true)}>
+          <ArrowsOut aria-hidden="true" /> Ver foto
+        </button>
+      </div>
 
       <article ref={ficha} className="dossie papel" aria-labelledby="local-nome">
         <h1 id="local-nome" className="dossie__titulo">
@@ -102,7 +117,10 @@ export function LocalCena({ local, aoVoltar }: { local: Local; aoVoltar: () => v
         )}
       </article>
 
-      {npcAberto && <FichaNpc npc={npcAberto} aoFechar={() => setNpcAberto(null)} />}
+      {/* Direto no body: assim ficam por cima de tudo, inclusive do botão de som. */}
+      {npcAberto && createPortal(<FichaNpc npc={npcAberto} aoFechar={() => setNpcAberto(null)} />, document.body)}
+      {fotoAberta &&
+        createPortal(<VisorFoto src={url(local.imagem!)} nome={local.nome} aoFechar={() => setFotoAberta(false)} />, document.body)}
     </main>
   );
 }

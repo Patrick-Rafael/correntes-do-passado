@@ -393,6 +393,37 @@ button {
   -webkit-user-drag: none;
 }
 
+/* A lanterna: uma peça escura e enorme com um furo de luz no meio. Ela só desliza
+   atrás do cursor (transform), sem máscara nem redesenho. Fora do círculo a peça
+   é cor sólida, que o navegador desenha quase de graça. */
+.lanterna {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.lanterna__luz {
+  --raio: clamp(150px, 22vmax, 310px);
+  position: absolute;
+  left: -150vmax;
+  top: -150vmax;
+  width: 300vmax;
+  height: 300vmax;
+  background:
+    radial-gradient(circle calc(var(--raio) * 0.9) at 50% 50%, rgba(233, 194, 124, 0.07), rgba(233, 194, 124, 0) 70%),
+    radial-gradient(
+      circle var(--raio) at 50% 50%,
+      rgba(6, 8, 5, 0) 0%,
+      rgba(6, 8, 5, 0.22) 40%,
+      rgba(6, 8, 5, 0.88) 100%
+    );
+  will-change: transform;
+}
+
 .mapa__pontos {
   pointer-events: none;
 }
@@ -569,6 +600,13 @@ button {
   }
 }
 
+.mapa__controles {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+}
+
 .mapa__dica {
   position: fixed;
   left: 50%;
@@ -628,11 +666,27 @@ button {
     rgba(10, 12, 9, 0.22);
 }
 
-.botao-voltar {
+/* Fora do dossiê, a cena inteira é a foto: tocar nela abre o visor. */
+.cena {
+  cursor: zoom-in;
+}
+
+.cena .dossie,
+.cena .ficha-npc {
+  cursor: auto;
+}
+
+.cena__acoes {
   position: fixed;
   top: 16px;
   left: 16px;
   z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.botao-voltar {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -868,6 +922,84 @@ button {
 
 .retrato--grande {
   width: 100%;
+}
+
+/* ---------- Visor de foto ---------- */
+
+.visor {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(7, 8, 6, 0.97);
+  visibility: hidden;
+}
+
+.visor__janela {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.visor__janela:active {
+  cursor: grabbing;
+}
+
+.visor__foto {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform;
+  opacity: 0;
+  -webkit-user-drag: none;
+}
+
+.visor__topo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(rgba(7, 8, 6, 0.85), rgba(7, 8, 6, 0));
+  pointer-events: none;
+}
+
+.visor__topo > * {
+  pointer-events: auto;
+}
+
+.visor__nome {
+  font-family: var(--f-titulo);
+  font-size: 1.35rem;
+  color: var(--osso);
+  text-shadow: 0 1px 6px #000;
+}
+
+.visor__dica {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(217, 204, 176, 0.2);
+  border-radius: 2px;
+  background: rgba(14, 17, 12, 0.85);
+  font-family: var(--f-maquina);
+  font-size: 0.9rem;
+  color: var(--osso);
+  text-align: center;
+  pointer-events: none;
 }
 
 /* ---------- Ficha do NPC ---------- */
