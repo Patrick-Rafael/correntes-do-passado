@@ -1,0 +1,35 @@
+{
+  "name": "correntes-do-passado",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Diário interativo da campanha de terror e investigação Correntes do Passado, em São Dimas do Vale.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "admin": "vite --open /correntes-do-passado/#/admin",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "imagens": "node scripts/imagens.mjs",
+    "sons": "node scripts/sons.mjs"
+  },
+  "dependencies": {
+    "@fontsource/courier-prime": "^5.3.0",
+    "@fontsource/im-fell-english": "^5.3.0",
+    "@fontsource/special-elite": "^5.3.0",
+    "@gsap/react": "^2.1.2",
+    "@phosphor-icons/react": "^2.1.10",
+    "gsap": "^3.15.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

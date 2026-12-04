@@ -1,0 +1,123 @@
+[
+  {
+    "id": "cemiterio",
+    "nome": "Cemitério Municipal",
+    "imagem": "img/locais/cemiterio.webp",
+    "x": 10.2,
+    "y": 21.6,
+    "ambiente": "cemiterio",
+    "rascunho": true,
+    "descricao": "O portão de ferro nunca fecha por completo. Dizem que a corrente foi cortada em 1987 e ninguém se deu ao trabalho de trocá-la.\n\nOs túmulos sobem a encosta como dentes tortos, e a capela ao fundo guarda os livros de sepultamento da cidade. Algumas páginas foram arrancadas. As datas que faltam são sempre do mesmo mês.",
+    "npcs": [],
+    "chuva": true
+  },
+  {
+    "id": "hospital",
+    "nome": "Hospital Municipal São Lucas",
+    "imagem": "img/locais/hospital.webp",
+    "x": 39.8,
+    "y": 30.6,
+    "ambiente": "hospital",
+    "rascunho": true,
+    "descricao": "O único hospital de São Dimas atende a cidade inteira e mais três distritos da serra. As lâmpadas do corredor zumbem o tempo todo, e o elevador de serviço só desce até o subsolo com chave.\n\nOs funcionários mais antigos evitam a ala leste depois das dez da noite. Quando perguntam o motivo, a resposta é sempre a mesma: falta de pessoal.",
+    "npcs": [],
+    "chuva": true
+  },
+  {
+    "id": "delegacia",
+    "nome": "Delegacia de Polícia Civil",
+    "imagem": "img/locais/delegacia.webp",
+    "x": 29.2,
+    "y": 35.4,
+    "ambiente": "delegacia",
+    "rascunho": true,
+    "descricao": "Um prédio cansado, de reboco descascando e grades nas janelas, onde três investigadores dão conta de uma cidade que prefere não registrar ocorrências.\n\nNo arquivo do fundo, caixas de papelão guardam inquéritos que nunca chegaram ao fórum. O rádio da recepção chia a noite inteira, mesmo desligado.",
+    "npcs": [
+      "adalberto-nunes"
+    ]
+  },
+  {
+    "id": "estacao",
+    "nome": "Estação Ferroviária",
+    "imagem": "img/locais/estacao.webp",
+    "x": 23.1,
+    "y": 65.6,
+    "ambiente": "estacao",
+    "rascunho": true,
+    "descricao": "A Estação São Dimas do Vale recebe hoje mais ônibus que trens. O relógio da plataforma parou às 4h17 e foi deixado assim, como quem guarda uma data.\n\nAo entardecer, os bancos se enchem de gente esperando a última composição para a capital. Nem todos que esperam compram passagem.",
+    "npcs": [],
+    "chuva": true
+  },
+  {
+    "id": "igreja",
+    "nome": "Igreja de Nossa Senhora das Dores",
+    "imagem": null,
+    "x": 46.4,
+    "y": 41.4,
+    "descricao": "",
+    "npcs": []
+  },
+  {
+    "id": "prefeitura",
+    "nome": "Prefeitura Municipal",
+    "imagem": null,
+    "x": 54.2,
+    "y": 44.2,
+    "descricao": "",
+    "npcs": []
+  },
+  {
+    "id": "praca-central",
+    "nome": "Praça Central",
+    "imagem": null,
+    "x": 47.2,
+    "y": 48.6,
+    "descricao": "",
+    "npcs": []
+  },
+  {
+    "id": "mercado",
+    "nome": "Mercado Municipal",
+    "imagem": null,
+    "x": 38,
+    "y": 51.6,
+    "descricao": "",
+    "npcs": []
+  },
+  {
+    "id": "jardim-das-palmeiras",
+    "nome": "Jardim das Palmeiras",
+    "imagem": null,
+    "x": 68.8,
+    "y": 71.6,
+    "descricao": "",
+    "npcs": []
+  },
+  {
+    "id": "barragem",
+    "nome": "Barragem de Santa Augusta",
+    "imagem": null,
+    "x": 81.4,
+    "y": 18.4,
+    "descricao": "",
+    "npcs": []
+  },
+  {
+    "id": "pmmsc",
+    "nome": "Instalações da PMMSC",
+    "imagem": null,
+    "x": 82.2,
+    "y": 35.6,
+    "descricao": "",
+    "npcs": []
+  },
+  {
+    "id": "tunel-moranor",
+    "nome": "Entrada do Túnel Moranor",
+    "imagem": null,
+    "x": 91.4,
+    "y": 48.8,
+    "descricao": "",
+    "npcs": []
+  }
+]

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+# Fotos originais em alta resolução: ficam só no computador do mestre.
+# O site usa as versões WebP em public/img/ (geradas com `npm run imagens`).
+originais/
+# Sons brutos baixados antes do corte e da compressão
+sons-brutos/
+.claude/settings.local.json
+*.log
+.DS_Store
+Thumbs.db
+
+# Skills de agente: restaure com `npx skills install` (lista em skills-lock.json)
+.claude/skills/

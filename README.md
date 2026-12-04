@@ -1,0 +1,40 @@
+# Correntes do Passado
+
+Diário interativo de uma campanha de RPG de terror e investigação que se passa em **São Dimas do Vale**, uma cidade pequena do interior cercada por serras, uma barragem e um túnel que ninguém usa.
+
+Os jogadores exploram o mapa da cidade no escuro, com uma lanterna. Os lugares que o grupo já visitou aparecem como janelas acesas. Ao clicar num deles, a câmera mergulha no mapa, a névoa fecha a tela e se abre de novo já dentro do local, com a foto do lugar, um dossiê datilografado e as fichas das pessoas que vivem ali. Os lugares ainda não explorados ficam trancados com corrente e cadeado.
+
+<!-- Coloque aqui um GIF da transição com névoa: docs/transicao.gif -->
+
+## O que tem
+
+- **Mapa explorável** com arrastar, pinça e roda do mouse, lanterna que segue o cursor (ou o dedo) e opção de acender o mapa inteiro.
+- **Transição com névoa** coreografada com GSAP entre o mapa e cada local, nos dois sentidos.
+- **Dossiê de cada local** com texto em máquina de escrever, chuva nos lugares chuvosos e som ambiente próprio.
+- **Fichas de NPC** em estilo arquivo policial, com a relação de cada NPC com os investigadores do grupo.
+- **Som ambiente e de interface** a partir de gravações reais de domínio público (Freesound, CC0), desligado por padrão.
+- **Painel do mestre** que roda só localmente: edita locais, NPCs, investigadores e relações, posiciona locais clicando no mapa, converte fotos para WebP e publica no GitHub com um botão.
+
+## Tecnologia
+
+Vite, React e TypeScript. Animações com [GSAP](https://gsap.com). Ícones de [Phosphor](https://phosphoricons.com). Fontes IM Fell English, Special Elite e Courier Prime via Fontsource. Imagens convertidas com sharp. Publicação automática no GitHub Pages por GitHub Actions.
+
+## Rodando
+
+```bash
+npm install
+npm run dev        # o site, em http://localhost:5173/correntes-do-passado/
+npm run admin      # o painel do mestre
+```
+
+### Fluxo do mestre
+
+1. Coloque as fotos novas em `originais/locais/` ou `originais/retratos/` (ou envie pelo painel).
+2. `npm run admin` e edite o que precisar.
+3. Clique em **Publicar**. O GitHub Actions gera o site e ele se atualiza em 1 a 2 minutos.
+
+As fotos originais em alta resolução ficam em `originais/`, fora do git. O site usa as versões WebP de `public/img/`, geradas com `npm run imagens`.
+
+## Licença
+
+O código está sob a licença MIT. As imagens, a arte dos personagens, os textos da campanha e os dados em `public/img/` e `src/data/` não estão licenciados para reuso: todos os direitos reservados aos autores.

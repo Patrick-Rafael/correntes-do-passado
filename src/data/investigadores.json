@@ -1,0 +1,14 @@
+[
+  {
+    "id": "alice-oliveira",
+    "nome": "Alice Oliveira",
+    "retrato": "img/retratos/alice-oliveira.webp",
+    "foco": "60% 30%"
+  },
+  {
+    "id": "leo-montenegro",
+    "nome": "Leo Montenegro",
+    "retrato": "img/retratos/leo-montenegro.webp",
+    "foco": "50% 38%"
+  }
+]
