@@ -1139,14 +1139,14 @@ button {
   rotate: -1deg;
 }
 
-/* Os elos se sobrepõem um pouco, como numa corrente de verdade. */
+/* Cada elo separado do outro, para ler a contagem de relance. */
 .afinidade__elo {
   display: block;
   color: rgba(43, 32, 22, 0.36);
 }
 
 .afinidade__elo + .afinidade__elo {
-  margin-left: -0.2em;
+  margin-left: 0.22em;
 }
 
 .afinidade__elo--firme {
