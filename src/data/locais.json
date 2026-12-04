@@ -101,23 +101,5 @@
     "y": 18.4,
     "descricao": "",
     "npcs": []
-  },
-  {
-    "id": "pmmsc",
-    "nome": "Instalações da PMMSC",
-    "imagem": null,
-    "x": 82.2,
-    "y": 35.6,
-    "descricao": "",
-    "npcs": []
-  },
-  {
-    "id": "tunel-moranor",
-    "nome": "Entrada do Túnel Moranor",
-    "imagem": null,
-    "x": 91.4,
-    "y": 48.8,
-    "descricao": "",
-    "npcs": []
   }
 ]
