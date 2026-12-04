@@ -1,6 +1,6 @@
 # Correntes do Passado
 
-Diário interativo de uma campanha de RPG de terror e investigação que se passa em **São Dimas do Vale**, uma cidade pequena do interior cercada por serras, uma barragem e um túnel que ninguém usa.
+Diário interativo de uma campanha de RPG de terror e investigação que se passa em **São Dimas do Vale**, uma cidade pequena do interior cercada por serras e por uma barragem.
 
 Os jogadores exploram o mapa da cidade no escuro, com uma lanterna. Os lugares que o grupo já visitou aparecem como janelas acesas. Ao clicar num deles, a câmera mergulha no mapa, a névoa fecha a tela e se abre de novo já dentro do local, com a foto do lugar, um dossiê datilografado e as fichas das pessoas que vivem ali. Os lugares ainda não explorados ficam trancados com corrente e cadeado.
 
