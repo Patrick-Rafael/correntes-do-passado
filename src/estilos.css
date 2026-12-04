@@ -1,4 +1,4 @@
-/* Correntes do Passado: uma cidade úmida à noite, vista pela luz de uma lanterna,
+/* Correntes do Passado: uma cidade úmida sob a chuva, vista do alto,
    e os papéis de um investigador pousados por cima.
    Cores: o musgo escuro do vale, o papel manila das fichas, a tinta sépia,
    a luz quente do lampião e a ferrugem das correntes. */
@@ -68,14 +68,25 @@ button {
 
 .granulado {
   position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: -160px;
   pointer-events: none;
+  background-size: 160px 160px;
   opacity: 0.07;
   mix-blend-mode: overlay;
   image-rendering: pixelated;
   z-index: 90;
+  will-change: transform;
+  animation: granulo 0.5s steps(1) infinite;
+}
+
+/* O ladrilho de ruído pula de lugar: parece ruído novo, sem redesenhar nada. */
+@keyframes granulo {
+  0% { transform: translate3d(0, 0, 0); }
+  17% { transform: translate3d(-61px, 37px, 0); }
+  33% { transform: translate3d(43px, -88px, 0); }
+  50% { transform: translate3d(-104px, -19px, 0); }
+  67% { transform: translate3d(92px, 71px, 0); }
+  83% { transform: translate3d(-27px, 113px, 0); }
 }
 
 .vinheta {
@@ -115,18 +126,16 @@ button {
   position: absolute;
   inset: -35%;
   opacity: 0;
-  filter: blur(22px);
   will-change: transform, opacity;
 }
 
-/* Por cima das manchas, a textura de névoa de verdade, clareando em "screen". */
+/* Por cima das manchas, a textura de névoa de verdade (já com transparência e desfocada). */
 .nevoa__nuvem::after {
   content: '';
   position: absolute;
   inset: 10%;
-  background: url('/img/objetos/nevoa.webp') center / cover no-repeat;
-  mix-blend-mode: screen;
-  opacity: 0.9;
+  background: url('/img/objetos/nevoa-alfa.webp') center / cover no-repeat;
+  opacity: 0.75;
 }
 
 .nevoa__nuvem--2::after {
@@ -205,8 +214,7 @@ button {
   padding: 0.55rem 0.9rem;
   border: 1px solid rgba(217, 204, 176, 0.28);
   border-radius: 2px;
-  background: rgba(14, 17, 12, 0.72);
-  backdrop-filter: blur(4px);
+  background: rgba(14, 17, 12, 0.88);
   color: var(--osso);
   font-family: var(--f-maquina);
   font-size: 0.95rem;
@@ -248,7 +256,6 @@ button {
   width: 108%;
   height: 108%;
   object-fit: cover;
-  filter: blur(3px) brightness(0.28) saturate(0.45);
 }
 
 .abertura::after {
@@ -386,42 +393,6 @@ button {
   -webkit-user-drag: none;
 }
 
-/* A lanterna: tudo escuro, menos o círculo de luz que segue o cursor. */
-.lanterna {
-  --lx: 50%;
-  --ly: 50%;
-  --raio: clamp(150px, 22vmax, 310px);
-  --brilho: 1;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: rgba(6, 8, 5, 0.88);
-  -webkit-mask-image: radial-gradient(
-    circle calc(var(--raio) * var(--brilho)) at var(--lx) var(--ly),
-    transparent 0%,
-    rgba(0, 0, 0, 0.25) 40%,
-    #000 100%
-  );
-  mask-image: radial-gradient(
-    circle calc(var(--raio) * var(--brilho)) at var(--lx) var(--ly),
-    transparent 0%,
-    rgba(0, 0, 0, 0.25) 40%,
-    #000 100%
-  );
-}
-
-.lanterna::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle calc(var(--raio) * 0.9 * var(--brilho)) at var(--lx) var(--ly),
-    rgba(233, 194, 124, 0.14),
-    transparent 70%
-  );
-  mix-blend-mode: soft-light;
-}
-
 .mapa__pontos {
   pointer-events: none;
 }
@@ -530,26 +501,39 @@ button {
   filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.95)) brightness(1.05);
 }
 
-/* Névoa real (Pixabay) passando devagar sobre a cidade. */
+/* Névoa real (Pixabay) passando devagar sobre a cidade. A faixa tem dois ladrilhos
+   de largura e anda exatamente um: o laço não tem emenda e só mexe em transform. */
 .neblina {
   position: absolute;
-  inset: -10%;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
-  background: url('/img/objetos/nevoa.webp') 0 0 / 70% auto repeat;
-  mix-blend-mode: screen;
-  opacity: 0.22;
-  filter: blur(6px);
+  opacity: 0.2;
+}
+
+.neblina::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background: url('/img/objetos/nevoa-ladrilho.webp') 0 0 / 50% 100% repeat-x;
+  will-change: transform;
   animation: neblina 120s linear infinite;
 }
 
 .neblina--forte {
-  opacity: 0.35;
+  opacity: 0.32;
+}
+
+.neblina--forte::before {
   animation-duration: 80s;
 }
 
 @keyframes neblina {
   to {
-    background-position: 70vw 8vh;
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -585,13 +569,6 @@ button {
   }
 }
 
-.mapa__controles {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 40;
-}
-
 .mapa__dica {
   position: fixed;
   left: 50%;
@@ -604,7 +581,10 @@ button {
   font-family: var(--f-maquina);
   font-size: 0.95rem;
   color: var(--osso);
-  text-shadow: 0 1px 8px #000, 0 0 2px #000;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(217, 204, 176, 0.2);
+  border-radius: 2px;
+  background: rgba(14, 17, 12, 0.82);
   pointer-events: none;
   animation: surgir 1.5s 3s both;
 }
@@ -636,7 +616,7 @@ button {
   height: 100%;
   object-fit: cover;
   transform-origin: 50% 50%;
-  will-change: transform, filter;
+  will-change: transform, opacity;
 }
 
 .cena__sombra {
@@ -644,7 +624,8 @@ button {
   inset: 0;
   background:
     linear-gradient(90deg, rgba(10, 12, 9, 0.1) 0%, rgba(10, 12, 9, 0.2) 45%, rgba(10, 12, 9, 0.72) 100%),
-    linear-gradient(0deg, rgba(10, 12, 9, 0.5), transparent 35%);
+    linear-gradient(0deg, rgba(10, 12, 9, 0.5), transparent 35%),
+    rgba(10, 12, 9, 0.22);
 }
 
 .botao-voltar {
@@ -658,8 +639,7 @@ button {
   padding: 0.55rem 0.9rem;
   border: 1px solid rgba(217, 204, 176, 0.28);
   border-radius: 2px;
-  background: rgba(14, 17, 12, 0.72);
-  backdrop-filter: blur(4px);
+  background: rgba(14, 17, 12, 0.88);
   color: var(--osso);
   font-family: var(--f-maquina);
   font-size: 0.95rem;
@@ -900,8 +880,7 @@ button {
   place-items: center;
   padding: 16px;
   overflow-y: auto;
-  background: rgba(5, 6, 4, 0.72);
-  backdrop-filter: blur(3px);
+  background: rgba(5, 6, 4, 0.84);
   visibility: hidden;
 }
 
@@ -1048,7 +1027,7 @@ button {
   }
 
   .cena__sombra {
-    background: linear-gradient(0deg, rgba(10, 12, 9, 0.85) 20%, rgba(10, 12, 9, 0.1) 60%);
+    background: linear-gradient(0deg, rgba(10, 12, 9, 0.85) 20%, rgba(10, 12, 9, 0.1) 60%), rgba(10, 12, 9, 0.22);
   }
 
   .dossie {
@@ -1089,7 +1068,9 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .ponto__luz,
   .datilografia__cursor,
-  .mapa__dica {
+  .mapa__dica,
+  .granulado,
+  .neblina::before {
     animation: none;
   }
 }

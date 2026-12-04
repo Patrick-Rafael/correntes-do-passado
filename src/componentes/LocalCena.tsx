@@ -12,6 +12,7 @@ import { Chuva } from './Atmosfera';
 import { Datilografia } from './Datilografia';
 import { Retrato } from './Retrato';
 import { FichaNpc } from './FichaNpc';
+import { nitido, turvo } from '../desempenho';
 
 export function LocalCena({ local, aoVoltar }: { local: Local; aoVoltar: () => void }) {
   const nevoa = useNevoa();
@@ -31,8 +32,8 @@ export function LocalCena({ local, aoVoltar }: { local: Local; aoVoltar: () => v
     const tl = gsap.timeline();
     tl.fromTo(
       fundo.current,
-      { scale: 1.22, filter: 'blur(18px) brightness(0.3) saturate(0.6)' },
-      { scale: 1.06, filter: 'blur(0px) brightness(0.78) saturate(0.85)', duration: 3.4, ease: 'power2.out' },
+      { scale: 1.22, ...turvo(18, 0.3) },
+      { scale: 1.06, ...nitido(), duration: 3.4, ease: 'power2.out' },
       0,
     );
     tl.add(nevoa.revelar(2.8), 0.1);
@@ -44,7 +45,7 @@ export function LocalCena({ local, aoVoltar }: { local: Local; aoVoltar: () => v
     );
     tl.add(() => som.tocar('papel'), 1.5);
     tl.add(() => setDigitar(true), 2.2);
-    // Depois de chegar, a câmera continua respirando devagar.
+    // Depois de chegar, a câmera continua respirando devagar (só transform: barato até no celular).
     tl.to(fundo.current, { scale: 1.13, xPercent: -1.4, yPercent: -0.8, duration: 40, ease: 'sine.inOut', repeat: -1, yoyo: true });
 
     return () => {
@@ -59,7 +60,7 @@ export function LocalCena({ local, aoVoltar }: { local: Local; aoVoltar: () => v
     som.tocar('porta', 0.7);
     const tl = gsap.timeline({ onComplete: aoVoltar });
     tl.to(ficha.current, { autoAlpha: 0, x: 50, rotate: 2, duration: 0.6, ease: 'power2.in' }, 0);
-    tl.to(fundo.current, { scale: 1.25, filter: 'blur(12px) brightness(0.35) saturate(0.6)', duration: 1.5, ease: 'power2.in' }, 0.1);
+    tl.to(fundo.current, { scale: 1.25, ...turvo(12, 0.35), duration: 1.5, ease: 'power2.in' }, 0.1);
     tl.add(nevoa.cobrir(1.3), 0.25);
   };
 

@@ -2,17 +2,18 @@
 
 Diário interativo de uma campanha de RPG de terror e investigação que se passa em **São Dimas do Vale**, uma cidade pequena do interior cercada por serras e por uma barragem.
 
-Os jogadores exploram o mapa da cidade no escuro, com uma lanterna. Os lugares que o grupo já visitou aparecem como janelas acesas. Ao clicar num deles, a câmera mergulha no mapa, a névoa fecha a tela e se abre de novo já dentro do local, com a foto do lugar, um dossiê datilografado e as fichas das pessoas que vivem ali. Os lugares ainda não explorados ficam trancados com corrente e cadeado.
+Os jogadores exploram o mapa da cidade sob chuva e neblina. Os lugares que o grupo já visitou aparecem como luzes acesas. Ao clicar num deles, a câmera mergulha no mapa, a névoa fecha a tela e se abre de novo já dentro do local, com a foto do lugar, um dossiê datilografado e as fichas das pessoas que vivem ali. Os lugares ainda não explorados ficam trancados com corrente e cadeado.
 
 <!-- Coloque aqui um GIF da transição com névoa: docs/transicao.gif -->
 
 ## O que tem
 
-- **Mapa explorável** com arrastar, pinça e roda do mouse, lanterna que segue o cursor (ou o dedo) e opção de acender o mapa inteiro.
+- **Mapa explorável** com arrastar, pinça e roda do mouse, chuva e neblina passando sobre a cidade.
 - **Transição com névoa** coreografada com GSAP entre o mapa e cada local, nos dois sentidos.
 - **Dossiê de cada local** com texto em máquina de escrever, chuva nos lugares chuvosos e som ambiente próprio.
 - **Fichas de NPC** em estilo arquivo policial, com a relação de cada NPC com os investigadores do grupo.
 - **Som ambiente e de interface** a partir de gravações reais de domínio público (Freesound, CC0), desligado por padrão.
+- **Leve no celular:** em telas de toque os desfoques animados viram escurecimento, o granulado sai e a chuva fica mais rala, para manter a animação fluida.
 - **Painel do mestre** que roda só localmente: edita locais, NPCs, investigadores e relações, posiciona locais clicando no mapa, converte fotos para WebP e publica no GitHub com um botão.
 
 ## Tecnologia
