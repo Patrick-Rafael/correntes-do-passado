@@ -716,12 +716,17 @@ button {
   border-color: var(--lampiao);
 }
 
+/* Centralizado na vertical sem transform (top/bottom 0 + margin auto): o GSAP anima
+   o transform do dossiê e não pode "levar junto" a centralização, senão ela trava
+   no valor de quando a página abriu (ex.: aberta estreita e depois maximizada). */
 .dossie {
   position: absolute;
-  top: 50%;
+  top: 0;
+  bottom: 0;
   right: clamp(16px, 5vw, 88px);
-  translate: 0 -50%;
+  margin: auto 0;
   width: min(31rem, 42vw);
+  height: fit-content;
   max-height: 86vh;
   overflow-x: hidden;
   overflow-y: auto;
@@ -1180,9 +1185,10 @@ button {
   .dossie {
     position: relative;
     top: auto;
+    bottom: auto;
     right: auto;
-    translate: none;
     width: auto;
+    height: auto;
     max-height: none;
     overflow: visible;
     margin: 44vh 16px 88px;
