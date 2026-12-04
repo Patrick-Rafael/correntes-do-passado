@@ -442,35 +442,61 @@ button {
   place-items: center;
 }
 
-/* Uma janela acesa na cidade escura. */
+/* Uma janela acesa na cidade: centro claro, aro de lampião, um fio escuro para
+   destacar até no mapa aceso, e um anel que pulsa para fora como farol. */
 .ponto__luz {
-  width: 14px;
-  height: 14px;
+  position: relative;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff4da 0%, var(--lampiao) 40%, rgba(233, 194, 124, 0) 72%);
-  box-shadow: 0 0 22px 8px rgba(233, 194, 124, 0.42);
+  border: 2px solid #ffd98c;
+  background: radial-gradient(circle, #fffaf0 0%, #ffe6a8 38%, var(--lampiao) 75%);
+  box-shadow:
+    0 0 0 2px rgba(20, 15, 8, 0.7),
+    0 0 16px 5px rgba(240, 196, 110, 0.75),
+    0 0 40px 14px rgba(233, 194, 124, 0.32);
   animation: pulsar 3.4s ease-in-out infinite;
   transition: transform 0.4s;
 }
 
+.ponto__luz::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 217, 140, 0.85);
+  animation: farol 2.6s ease-out infinite;
+}
+
 .ponto--aceso:hover .ponto__luz,
 .ponto--aceso:focus-visible .ponto__luz {
-  transform: scale(1.5);
+  transform: scale(1.35);
 }
 
 @keyframes pulsar {
   0%,
   100% {
-    opacity: 0.8;
+    opacity: 0.9;
   }
   45% {
     opacity: 1;
   }
   52% {
-    opacity: 0.55;
+    opacity: 0.72;
   }
   58% {
-    opacity: 0.95;
+    opacity: 1;
+  }
+}
+
+@keyframes farol {
+  from {
+    transform: scale(0.55);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.1);
+    opacity: 0;
   }
 }
 
@@ -1089,10 +1115,9 @@ button {
 }
 
 .ficha-npc__relacao {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.8rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
 }
 
 .ficha-npc__inv {
@@ -1106,41 +1131,46 @@ button {
   color: var(--tinta);
 }
 
-.selo {
+.afinidade {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.1rem 0.5rem 0.12rem;
-  border: 1.5px solid currentColor;
-  border-radius: 3px;
+  font-size: 2rem;
+  line-height: 1;
+  rotate: -1deg;
+}
+
+/* Os elos se sobrepõem um pouco, como numa corrente de verdade. */
+.afinidade__elo {
+  display: block;
+  color: rgba(43, 32, 22, 0.36);
+}
+
+.afinidade__elo + .afinidade__elo {
+  margin-left: -0.2em;
+}
+
+.afinidade__elo--firme {
+  color: #6b3a17;
+  filter: drop-shadow(0 1px 0 rgba(255, 240, 210, 0.35));
+}
+
+/* No admin, cada elo é um botão. */
+.afinidade--editavel .afinidade__elo {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.afinidade--editavel .afinidade__elo svg {
+  display: block;
+}
+
+.afinidade__numero {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
   font-family: var(--f-maquina);
-  font-size: 0.9rem;
-  rotate: -2deg;
-  background: rgba(240, 228, 198, 0.55);
-  box-shadow: 0 1px 0 rgba(43, 32, 22, 0.15);
-}
-
-.selo svg {
-  font-size: 1.25em;
-}
-
-.selo--desconhecido {
-  color: #4a4236;
-}
-.selo--hostil {
-  color: #6e140f;
-}
-.selo--desconfiado {
-  color: #674c0c;
-}
-.selo--neutro {
-  color: #2f3a35;
-}
-.selo--simpatia {
-  color: #74303c;
-}
-.selo--afeicao {
-  color: #861422;
 }
 
 /* ---------- Telas pequenas ---------- */
@@ -1187,6 +1217,10 @@ button {
     gap: 1.2rem;
   }
 
+  .afinidade {
+    font-size: 1.75rem;
+  }
+
   .ficha-npc__topo .retrato {
     width: 150px;
   }
@@ -1199,6 +1233,7 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .ponto__luz,
+  .ponto__luz::after,
   .datilografia__cursor,
   .mapa__dica,
   .granulado,

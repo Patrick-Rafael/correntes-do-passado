@@ -12,10 +12,10 @@ Os jogadores exploram o mapa da cidade no escuro, com uma lanterna, sob chuva e 
 - **Transição com névoa** coreografada com GSAP entre o mapa e cada local, nos dois sentidos.
 - **Dossiê de cada local** com texto em máquina de escrever, chuva nos lugares chuvosos e som ambiente próprio.
 - **Foto do local em tela cheia**, inteira, com arrastar, pinça, roda do mouse e toque duplo para ampliar. No celular, onde o dossiê cobre boa parte da foto, basta tocar nela.
-- **Fichas de NPC** em estilo arquivo policial, com a relação de cada NPC com os investigadores do grupo.
+- **Fichas de NPC** em estilo arquivo policial, com a afinidade de cada NPC com os investigadores: um pedaço de corrente de até 6 elos, mútuo, e uma nota curta opcional.
 - **Som ambiente e de interface** a partir de gravações reais de domínio público (Freesound, CC0), desligado por padrão.
 - **Leve no celular:** em telas de toque os desfoques animados viram escurecimento, o granulado sai e a chuva fica mais rala, para manter a animação fluida.
-- **Painel do mestre** que roda só localmente: edita locais, NPCs, investigadores e relações, posiciona locais clicando no mapa, converte fotos para WebP e publica no GitHub com um botão.
+- **Painel do mestre** que roda só localmente: edita locais, NPCs, investigadores e afinidades, posiciona locais clicando no mapa, converte fotos para WebP e publica no GitHub com um botão.
 
 ## Tecnologia
 

@@ -1,11 +1,3 @@
-export type EstadoRelacao =
-  | 'desconhecido'
-  | 'hostil'
-  | 'desconfiado'
-  | 'neutro'
-  | 'simpatia'
-  | 'afeicao';
-
 export type Ambiente = 'cemiterio' | 'hospital' | 'delegacia' | 'estacao';
 
 export interface Local {
@@ -24,9 +16,10 @@ export interface Local {
   rascunho?: boolean;
 }
 
+/** Afinidade mútua entre um NPC e um investigador, de 0 a 6 elos. */
 export interface Relacao {
   investigador: string;
-  estado: EstadoRelacao;
+  afinidade: number;
   nota?: string;
 }
 

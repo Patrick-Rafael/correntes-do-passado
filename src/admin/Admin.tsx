@@ -2,8 +2,8 @@
 // nos arquivos do projeto através do plugin do Vite (scripts/admin-plugin.ts).
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { investigadores as invIniciais, locais as locaisIniciais, npcs as npcsIniciais, url } from '../dados';
-import type { Ambiente, EstadoRelacao, Investigador, Local, Npc } from '../tipos';
-import { ESTADOS, ORDEM_ESTADOS } from '../componentes/Relacao';
+import type { Ambiente, Investigador, Local, Npc } from '../tipos';
+import { Afinidade } from '../componentes/Relacao';
 import './admin.css';
 
 interface Dados {
@@ -408,15 +408,15 @@ function EditorNpcs({ dados, alterar, subir, versao }: EditorProps) {
 
   const relacao = (invId: string) => n?.relacoes.find((r) => r.investigador === invId);
 
-  const mudarRelacao = (invId: string, campo: 'estado' | 'nota', valor: string) =>
+  const mudarRelacao = (invId: string, campo: 'afinidade' | 'nota', valor: string | number) =>
     mudar((x) => {
       let r = x.relacoes.find((r) => r.investigador === invId);
       if (!r) {
-        r = { investigador: invId, estado: 'desconhecido', nota: '' };
+        r = { investigador: invId, afinidade: 0, nota: '' };
         x.relacoes.push(r);
       }
-      if (campo === 'estado') r.estado = valor as EstadoRelacao;
-      else r.nota = valor;
+      if (campo === 'afinidade') r.afinidade = Number(valor);
+      else r.nota = String(valor);
     });
 
   return (
@@ -464,17 +464,11 @@ function EditorNpcs({ dados, alterar, subir, versao }: EditorProps) {
           </Campo>
 
           <fieldset className="relacoes">
-            <legend>Relação com os investigadores</legend>
+            <legend>Afinidade com os investigadores (0 a 6 elos, vale para os dois lados)</legend>
             {dados.investigadores.map((inv) => (
               <div key={inv.id} className="relacoes__linha">
                 <strong>{inv.nome}</strong>
-                <select value={relacao(inv.id)?.estado ?? 'desconhecido'} onChange={(e) => mudarRelacao(inv.id, 'estado', e.target.value)}>
-                  {ORDEM_ESTADOS.map((s) => (
-                    <option key={s} value={s}>
-                      {ESTADOS[s].rotulo}
-                    </option>
-                  ))}
-                </select>
+                <Afinidade valor={relacao(inv.id)?.afinidade} aoEscolher={(v) => mudarRelacao(inv.id, 'afinidade', v)} />
                 <input
                   placeholder="Nota curta (opcional)"
                   value={relacao(inv.id)?.nota ?? ''}

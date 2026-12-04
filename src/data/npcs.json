@@ -8,8 +8,16 @@
     "rascunho": true,
     "descricao": "Vinte e seis anos de delegacia e uma letra que ninguém mais consegue ler. Sabe onde está cada inquérito do arquivo, inclusive os que oficialmente não existem. Fuma no pátio às 15h em ponto e não gosta de ser interrompido.",
     "relacoes": [
-      { "investigador": "alice-oliveira", "estado": "desconfiado", "nota": "Acha que ela faz perguntas demais." },
-      { "investigador": "leo-montenegro", "estado": "desconhecido", "nota": "" }
+      {
+        "investigador": "alice-oliveira",
+        "afinidade": 1,
+        "nota": "Acha que ela faz perguntas demais."
+      },
+      {
+        "investigador": "leo-montenegro",
+        "afinidade": 0,
+        "nota": ""
+      }
     ]
   }
 ]

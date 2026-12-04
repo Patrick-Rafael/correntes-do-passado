@@ -6,7 +6,7 @@ import { acharInvestigador, investigadores } from '../dados';
 import type { Npc } from '../tipos';
 import { som } from '../som';
 import { Retrato } from './Retrato';
-import { SeloRelacao } from './Relacao';
+import { Afinidade } from './Relacao';
 
 export function FichaNpc({ npc, aoFechar }: { npc: Npc; aoFechar: () => void }) {
   const fundo = useRef<HTMLDivElement>(null);
@@ -48,10 +48,10 @@ export function FichaNpc({ npc, aoFechar }: { npc: Npc; aoFechar: () => void }) 
     return () => window.removeEventListener('keydown', tecla);
   });
 
-  // Mostra todos os investigadores; quem ainda não tem relação aparece como desconhecido.
+  // Mostra todos os investigadores; quem ainda não tem relação aparece com 0 elos.
   const relacoes = investigadores.map((inv) => {
     const r = npc.relacoes.find((x) => x.investigador === inv.id);
-    return { inv, estado: r?.estado ?? 'desconhecido', nota: r?.nota ?? '' };
+    return { inv, afinidade: r?.afinidade ?? 0, nota: r?.nota ?? '' };
   });
 
   return (
@@ -73,12 +73,12 @@ export function FichaNpc({ npc, aoFechar }: { npc: Npc; aoFechar: () => void }) 
 
         <h3 className="ficha-npc__subtitulo">Com os investigadores</h3>
         <ul className="ficha-npc__relacoes">
-          {relacoes.map(({ inv, estado, nota }) => (
+          {relacoes.map(({ inv, afinidade, nota }) => (
             <li key={inv.id}>
               <Retrato src={acharInvestigador(inv.id)?.retrato ?? null} nome={inv.nome} foco={inv.foco} tamanho="mini" />
               <div className="ficha-npc__relacao">
                 <span className="ficha-npc__inv">{inv.nome}</span>
-                <SeloRelacao estado={estado} />
+                <Afinidade valor={afinidade} />
                 {nota && <span className="ficha-npc__nota">{nota}</span>}
               </div>
             </li>

@@ -320,7 +320,7 @@ body.admin-body {
 
 .relacoes__linha {
   display: grid;
-  grid-template-columns: 160px 170px 1fr;
+  grid-template-columns: 160px max-content 1fr;
   gap: 10px;
   align-items: center;
 }
@@ -359,4 +359,26 @@ body.admin-body {
   .lista {
     position: static;
   }
+}
+
+/* Afinidade no admin: elos claros sobre o fundo escuro. */
+.admin .afinidade {
+  rotate: none;
+}
+
+.admin .afinidade__elo {
+  color: rgba(217, 204, 176, 0.28);
+}
+
+.admin .afinidade__elo--firme {
+  color: #e9c27c;
+  filter: none;
+}
+
+.admin .afinidade__elo:hover {
+  color: #f3d9a4;
+}
+
+.admin .afinidade__numero {
+  color: rgba(217, 204, 176, 0.7);
 }
