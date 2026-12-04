@@ -35,6 +35,33 @@ npm run admin      # o painel do mestre
 
 As fotos originais em alta resolução ficam em `originais/`, fora do git. O site usa as versões WebP de `public/img/`, geradas com `npm run imagens`.
 
+Os sons seguem a mesma ideia: as gravações baixadas ficam em `sons-brutos/` (fora do git) e `npm run sons` corta, emenda o loop sem estalo, normaliza o volume e grava os MP3 leves em `public/sons/` (requer `ffmpeg` no PATH).
+
+## Créditos
+
+Nada de textura, objeto ou som foi desenhado ou sintetizado em código: tudo vem de bibliotecas públicas.
+
+**Sons** ([Freesound](https://freesound.org), todos CC0)
+
+| Uso | Gravação | Autor |
+| --- | --- | --- |
+| Chuva | [177479](https://freesound.org/s/177479/) | unfa |
+| Zumbido do mapa | [845391](https://freesound.org/s/845391/) | bassimat |
+| Cemitério | [563572](https://freesound.org/s/563572/) | Cinetony |
+| Hospital | [454098](https://freesound.org/s/454098/) | kyles |
+| Delegacia | [753584](https://freesound.org/s/753584/) | LukaCafuka |
+| Estação | [612933](https://freesound.org/s/612933/) | felix.blume |
+| Tecla de máquina de escrever | [380137](https://freesound.org/s/380137/) | yottasounds |
+| Papel | [842492](https://freesound.org/s/842492/) | khenshom |
+| Porta | [244425](https://freesound.org/s/244425/) | Aiyumi |
+| Corrente | [401622](https://freesound.org/s/401622/) | Roxis_Boy |
+
+**Texturas** de [ambientCG](https://ambientcg.com) (CC0): Paper005 e Cardboard004.
+
+**Objetos** de [Pixabay](https://pixabay.com) (Licença Pixabay): cadeado, corrente, clipe, fita adesiva, silhueta, mancha de café e névoa.
+
+A arte de Alice Oliveira é da própria jogadora.
+
 ## Licença
 
 O código está sob a licença MIT. As imagens, a arte dos personagens, os textos da campanha e os dados em `public/img/` e `src/data/` não estão licenciados para reuso: todos os direitos reservados aos autores.

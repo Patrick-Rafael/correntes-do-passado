@@ -56,7 +56,7 @@ export function FichaNpc({ npc, aoFechar }: { npc: Npc; aoFechar: () => void }) 
 
   return (
     <div ref={fundo} className="ficha-npc" onClick={(e) => e.target === fundo.current && sair()}>
-      <article ref={folha} className="ficha-npc__folha papel" role="dialog" aria-modal="true" aria-labelledby="ficha-npc-nome">
+      <article ref={folha} className="ficha-npc__folha papel papel--pasta" role="dialog" aria-modal="true" aria-labelledby="ficha-npc-nome">
         <button ref={fechar} className="ficha-npc__fechar" onClick={sair}>
           <X aria-hidden="true" /> Fechar ficha
         </button>

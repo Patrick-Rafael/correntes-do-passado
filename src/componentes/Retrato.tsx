@@ -1,5 +1,5 @@
 // Foto de arquivo: cor gasta e granulada. As cores voltam ao passar o mouse.
-import { User } from '@phosphor-icons/react';
+// Sem retrato, fica uma silhueta apagada.
 import { url } from '../dados';
 
 interface Props {
@@ -17,7 +17,7 @@ export function Retrato({ src, nome, foco, tamanho = 'medio', preso = false }: P
         <img src={url(src)} alt={`Retrato de ${nome}`} style={{ objectPosition: foco }} loading="lazy" draggable={false} />
       ) : (
         <div className="retrato__silhueta" role="img" aria-label={`${nome}, sem retrato`}>
-          <User weight="fill" />
+          <img src={url('img/objetos/silhueta.webp')} alt="" draggable={false} />
         </div>
       )}
     </figure>

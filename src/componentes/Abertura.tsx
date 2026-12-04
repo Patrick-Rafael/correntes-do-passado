@@ -23,6 +23,7 @@ export function Abertura({ aoEntrar }: { aoEntrar: () => void }) {
       const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
       tl.from('.abertura__fundo', { scale: 1.15, opacity: 0, duration: 4, ease: 'power1.out' }, 0);
       tl.from('.abertura__letra', { opacity: 0, filter: 'blur(14px)', y: 6, duration: 2.2, stagger: { each: 0.07, from: 'random' } }, 0.6);
+      tl.from('.abertura__corrente', { opacity: 0, xPercent: -12, clipPath: 'inset(0 100% 0 0)', duration: 2, ease: 'power3.out' }, 1.9);
       tl.from('.abertura__lugar', { opacity: 0, letterSpacing: '0.4em', duration: 2.4 }, 2.2);
       tl.from('.abertura__acoes > *', { opacity: 0, y: 10, duration: 1.2, stagger: 0.15 }, 3.2);
       gsap.to('.abertura__fundo', { xPercent: -3, yPercent: -2, scale: 1.08, duration: 30, ease: 'sine.inOut', repeat: -1, yoyo: true });
@@ -39,6 +40,7 @@ export function Abertura({ aoEntrar }: { aoEntrar: () => void }) {
     const tl = gsap.timeline({ onComplete: aoEntrar });
     tl.to(raiz.current!.querySelectorAll('.abertura__letra'), { opacity: 0, filter: 'blur(12px)', duration: 1, stagger: { each: 0.02, from: 'random' } }, 0);
     tl.to(raiz.current!.querySelectorAll('.abertura__lugar, .abertura__acoes'), { opacity: 0, duration: 0.6 }, 0);
+    tl.to(raiz.current!.querySelector('.abertura__corrente'), { y: 40, rotate: 4, opacity: 0, duration: 0.9, ease: 'power2.in' }, 0);
     tl.add(nevoa.cobrir(1.6), 0.3);
   };
 
@@ -47,6 +49,7 @@ export function Abertura({ aoEntrar }: { aoEntrar: () => void }) {
   return (
     <div ref={raiz} className="abertura">
       <img className="abertura__fundo" src={url('img/mapa.webp')} alt="" aria-hidden="true" />
+      <div className="neblina neblina--forte" aria-hidden="true" />
       <Chuva intensidade={0.9} />
       <div className="abertura__conteudo">
         <h1 className="abertura__titulo" aria-label={TITULO}>
@@ -60,6 +63,7 @@ export function Abertura({ aoEntrar }: { aoEntrar: () => void }) {
             </span>
           ))}
         </h1>
+        <img className="abertura__corrente" src={url('img/objetos/corrente.webp')} alt="" aria-hidden="true" draggable={false} />
         <p className="abertura__lugar">São Dimas do Vale</p>
         <div className="abertura__acoes">
           <button className="botao-entrar" onClick={() => entrar(false)}>

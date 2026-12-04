@@ -3,7 +3,7 @@
 // Animações com gsap direto (sem useGSAP): a névoa é compartilhada entre telas.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { Flashlight, Lock, SunDim } from '@phosphor-icons/react';
+import { Flashlight, SunDim } from '@phosphor-icons/react';
 import { explorado, locais, url } from '../dados';
 import type { Local } from '../tipos';
 import { som } from '../som';
@@ -260,6 +260,7 @@ export function Mapa({ vindoDe, aoEntrar }: { vindoDe: string | null; aoEntrar: 
         <div ref={camadaMapa} className="mapa__camada">
           <img src={url('img/mapa.webp')} alt="Vista aérea de São Dimas do Vale" width={MW} height={MH} draggable={false} />
         </div>
+        <div className="neblina" aria-hidden="true" />
         <Chuva intensidade={0.7} />
         <div ref={lanterna} className="lanterna" aria-hidden="true" />
 
@@ -287,7 +288,8 @@ export function Mapa({ vindoDe, aoEntrar }: { vindoDe: string | null; aoEntrar: 
                 aria-label={`${l.nome}: não explorado`}
               >
                 <span className="ponto__cadeado" aria-hidden="true">
-                  <Lock weight="fill" />
+                  <img className="ponto__elo" src={url('img/objetos/corrente.webp')} alt="" draggable={false} />
+                  <img className="ponto__tranca" src={url('img/objetos/cadeado.webp')} alt="" draggable={false} />
                 </span>
               </button>
             ),
