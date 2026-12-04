@@ -294,16 +294,8 @@ button {
   display: inline-block;
 }
 
-.abertura__corrente {
-  display: block;
-  width: min(520px, 72vw);
-  margin: 1.4rem auto 0;
-  opacity: 0.75;
-  filter: brightness(0.75) saturate(0.8) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.8));
-}
-
 .abertura__lugar {
-  margin: 1rem 0 0;
+  margin: 1.6rem 0 0;
   font-family: var(--f-titulo);
   font-style: italic;
   font-size: clamp(1.1rem, 2.4vw, 1.6rem);
@@ -346,13 +338,6 @@ button {
 .botao-entrar:first-child:hover {
   background: var(--papel-luz);
   color: var(--tinta);
-}
-
-.abertura__nota {
-  flex-basis: 100%;
-  margin: 0.6rem 0 0;
-  font-size: 0.85rem;
-  color: #8f8774;
 }
 
 /* ---------- Mapa ---------- */
